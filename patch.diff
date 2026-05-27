@@ -1,0 +1,11 @@
+--- src/marshmallow/schema.py
++++ src/marshmallow/schema.py
+@@ -232,7 +232,7 @@
+         self.opts = klass.OPTIONS_CLASS(meta)
+         # Add fields specified in the `include` class Meta option
+         cls_fields += list(klass.opts.include.items())
+-    def __init__(self, *, only: types.StrSequenceOrSet | None = None, exclude: types.StrSequenceOrSet = (), many: bool | None = None, load_only: types.StrSequenceOrSet = (), dump_only: types.StrSequenceOrSet = (), partial: bool | types.StrSequenceOrSet | None = None, unknown: types.UnknownOption | None = None):
++    def __init__(self, *, only: types.StrSequenceOrSet | None = None, exclude: types.StrSequenceOrSet = (), many: bool | None = None, load_only: types.StrSequenceOrSet = (), dump_only: types.StrSequenceOrSet = (), partial: bool | types.StrSequenceOrSet | None = None, unknown: types.UnknownOption | None = None) -> None:
+         # Raise error if only or exclude is passed as string, not list of strings
+         if only is not None and not is_collection(only):
+             raise StringNotCollectionError('"only" should be a list of strings')
